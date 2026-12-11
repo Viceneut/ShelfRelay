@@ -14,6 +14,8 @@ Pick an installed app in ShelfRelay, export it as a non-Steam shortcut, then lau
 2. **Choose your apps.** Open `ShelfRelay.exe`, select the apps you want, and click **Export to Steam**. If Steam is running, ShelfRelay asks before closing it and restarts it when the export is done.
 3. **Launch from Steam.** Open the shortcut from your library. ShelfRelay’s small launcher verifies that an app window opens, then exits. If Windows reports a launch failure or a window can’t be verified within 35 seconds, you’ll see an error.
 
+![Demo of exporting Minecraft for Windows in ShelfRelay and launching it from Steam Big Picture](docs/images/minecraft-big-picture-demo.gif)
+
 ## Choose where shortcuts go
 
 In **Settings**, choose your Steam accounts and enter the collections you want to add shortcuts to. The screenshot shows an example account.
