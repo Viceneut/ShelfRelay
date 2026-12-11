@@ -1,0 +1,37 @@
+name: Verify ShelfRelay
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Install Zig 0.17.1
+        shell: pwsh
+        run: |
+          $folder = 'zig-x86_64-windows-0.17.1'
+          $zip = Join-Path $env:RUNNER_TEMP "$folder.zip"
+          Invoke-WebRequest "https://ziglang.org/download/0.17.1/$folder.zip" -OutFile $zip
+          $expected = 'b03f477a1943673e02aca0f570e8030dffd536ce1f45cbc4d3326ec31159562e'
+          if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne $expected) {
+            throw 'Zig archive checksum mismatch.'
+          }
+          Expand-Archive -LiteralPath $zip -DestinationPath $env:RUNNER_TEMP
+          Join-Path $env:RUNNER_TEMP $folder | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+      - name: Test the library manager
+        run: dotnet test ShelfRelay.slnx -c Release -p:NuGetAuditMode=all
+      - name: Test the native launcher
+        run: ./Launcher/Build-Launcher.ps1 -Destination ./publish -Test
+      - name: Build the portable package
+        run: ./Build.ps1
+

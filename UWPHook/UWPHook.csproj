@@ -1,0 +1,50 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<RootNamespace>UWPHook</RootNamespace>
+		<AssemblyName>ShelfRelay</AssemblyName>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+		<SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<UseWPF>true</UseWPF>
+		<ApplicationIcon>Resources\ShelfRelay.ico</ApplicationIcon>
+		<RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
+	</PropertyGroup>
+
+	<!-- Single-file publish (dotnet publish -r win-x64 | win-arm64). Compression requires
+	     a self-contained app, and self-contained requires a RID, so this only applies
+	     when a RuntimeIdentifier is given. -->
+	<PropertyGroup Condition="'$(RuntimeIdentifier)' != ''">
+		<SelfContained>true</SelfContained>
+		<PublishSingleFile>true</PublishSingleFile>
+		<EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- The Windows integration tests drive internal types such as ComActivator. -->
+		<InternalsVisibleTo Include="UWPHook.Windows.Tests" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\UWPHook.Core\UWPHook.Core.csproj" />
+		<ProjectReference Include="..\UWPHook.Presentation\UWPHook.Presentation.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- Read from the assembly (KnownAppsCatalog), so no copy ships next to the exe. -->
+		<EmbeddedResource Include="Resources\KnownApps.json" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Resource Include="Resources\ShelfRelay.ico" />
+		<Resource Include="Resources\ShelfRelay.png" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Serilog" />
+		<PackageReference Include="Serilog.Sinks.File" />
+	</ItemGroup>
+
+</Project>

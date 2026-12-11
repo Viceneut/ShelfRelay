@@ -1,0 +1,16 @@
+<Project>
+  <!-- Shared metadata for every project. The version lives only here. -->
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+    <Company>ShelfRelay contributors</Company>
+    <Product>ShelfRelay</Product>
+    <Description>Add installed Windows and Xbox PC apps to Steam</Description>
+    <Authors>Viceneut, Brian Lima and contributors</Authors>
+    <Copyright>Copyright © 2016 Brian Lima. Copyright © 2026 Viceneut and ShelfRelay contributors.</Copyright>
+    <NeutralLanguage>en</NeutralLanguage>
+    <LangVersion>latest</LangVersion>
+    <!-- Keep useful symbols without exposing the builder's checkout location. -->
+    <PathMap>$(MSBuildThisFileDirectory)=/_/</PathMap>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+</Project>
